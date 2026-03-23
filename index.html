@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<h1 class="ancho center margen">VALIDACION DE ELEMENTOS DE FORMULARIO</h1>
+<br><br>
+
+<form class="formulario1 margen ancho" action="loquesea.php" id="formulariodevalidacion" method="get">
+  
+  <h1>DATOS ALUMNOS</h1>
+  <br><br>
+
+  <input type="text" id="nombrecompleto" class="elementos1" placeholder="Nombre(s)" name="nombres" maxlength="30">
+  <br><br>
+
+  <input type="email" id="email" name="correo_electronico" placeholder="*Correo" class="elementos1 alerta">
+  <br><br>
+
+  <h1>ACTIVIDADES EXTRAESCOLARES</h1>
+  <br>
+
+  <input type="checkbox" id="curso1" class="caja actividades" name="curso1" value="Deportes" checked>
+  <label for="curso1">Deporte (futbol, beisbol, basketball, voleibol)</label>
+  <br>
+
+  <input type="checkbox" id="curso2" class="caja actividades" name="curso2" value="club de programacion">
+  <label for="curso2">Club de Programación</label>
+  <br>
+
+  <input type="checkbox" id="curso3" class="caja activades" name="curso3" value="Capitulo">
+  <label for="curso3">Capitulo de Sistemas</label>
+  <br><br>
+
+  <h1>DOMINIO DEL IDIOMA INGLES:</h1>
+  <br>
+
+  <input type="radio" id="avanzado" class="caja idioma_ingles" name="nivel" value="Avanzado" checked>
+  <label for="avanzado">Avanzado</label>
+  <br>
+
+  <input type="radio" id="intermedio" class="caja idioma_ingles" name="nivel" value="Intermedio">
+  <label for="intermedio">Intermedio</label>
+  <br>
+
+  <input type="radio" id="basico" class="caja idioma_ingles" name="nivel" value="Basico">
+  <label for="basico">Basico</label>
+
+  <br><br>
+
+  <h1>UNIDADES</h1>
+  <br>
+
+  <select id="unidades" name="seguros" class="elementos1" required>
+    <option value="" disabled selected>Seleccione una opción</option>
+    <option value="1">Unidad 1</option>
+    <option value="2">Unidad 2</option>
+    <option value="3">Unidad 3</option>
+    <option value="4">Proyecto Final</option>
+  </select>
+
+  <br><br>
+
+  <button type="button" class="btn_rojo" id="btn_rojo">Enviar</button>
+
+</form>
+
+<script>
+$(document).ready(function (){
+  $("#btn_rojo").click(function (){
+
+    let nombre = $("#nombrecompleto").val().trim();
+    let email = $("#email").val().trim();
+    let unidades = $("#unidades").val();
+
+    let expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+    if(nombre === ""){
+      alert("No escribiste tu nombre");
+      $("#nombrecompleto").focus();
+      return false;
+    }
+
+    if(email === "" || !expresionCorreo.test(email)){
+      alert("Correo inválido");
+      $("#email").focus();
+      return false;
+    }
+
+    //RADIO
+
+    if(!$(".idioma_ingles").is(":checked")){
+      alert("Debes seleccioanr tu dominio de indioma en ingles");
+      $(".idioma_ingles").first().focus();
+      return false;
+    }
+
+    //SELECT
+        if(unidades === ""){
+          alert("Debes seleccionar una opción en unidades");
+          $("#unidades").focus();
+          return false;
+        }
+
+
+ 
+       if(!$(".actividades").is(":checked")){
+      alert("Debes seleccionar al menos una actividad extraescolar");
+      $(".actividades").first().focus();
+      return false;
+    }
+
+    // Enviar formulario
+    $("#formulariodevalidacion")[0].submit();
+
+  });
+});
+</script>
+
+</body>
+</html>
